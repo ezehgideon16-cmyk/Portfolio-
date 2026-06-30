@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMAX — Leo Gizmo, Software Engineer & Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d0c;
+    --bg-alt:#0f1311;
+    --card:#121715;
+    --card-border:#1f2623;
+    --text:#f3f5f3;
+    --text-dim:#9aa39d;
+    --text-dimmer:#6c756f;
+    --accent:#3ee08c;
+    --accent-soft:#1a3328;
+    --accent2:#5b8cff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Sora',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  ::selection{background:var(--accent);color:#04150c;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,13,12,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--card-border);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:0.5px;}
+  .brand .mark{
+    width:30px;height:30px;border-radius:8px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:800;color:#04150c;
+  }
+  .nav-links{display:flex;gap:34px;font-size:14px;font-weight:600;color:var(--text-dim);}
+  .nav-links a{position:relative;padding-bottom:4px;transition:color .2s;}
+  .nav-links a:hover, .nav-links a.active{color:var(--text);}
+  .nav-links a.active::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:18px;height:2px;background:var(--accent);border-radius:2px;
+  }
+  .talk-btn{
+    border:1px solid var(--card-border);padding:11px 20px;border-radius:30px;
+    font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;
+    transition:border-color .2s, background .2s;white-space:nowrap;
+  }
+  .talk-btn:hover{border-color:var(--accent);background:var(--accent-soft);}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;padding:84px 0 70px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--card-border);padding:7px 16px;border-radius:30px;
+    font-size:12px;font-weight:700;color:var(--text-dim);margin-bottom:24px;
+  }
+  .hero h1{
+    font-size:clamp(36px,5vw,58px);font-weight:800;line-height:1.06;
+    letter-spacing:-1px;margin-bottom:18px;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .role-line{color:var(--text-dim);font-size:15px;font-weight:600;margin-bottom:18px;}
+  .hero p.desc{color:var(--text-dim);font-size:15.5px;max-width:460px;margin-bottom:32px;}
+  .cta-row{display:flex;gap:14px;margin-bottom:36px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--accent);color:#04150c;font-weight:700;font-size:14px;
+    padding:14px 26px;border-radius:10px;display:inline-flex;align-items:center;gap:10px;
+    border:none;cursor:pointer;transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(62,224,140,.25);}
+  .btn-outline{
+    border:1px solid var(--card-border);color:var(--text);font-weight:700;font-size:14px;
+    padding:14px 24px;border-radius:10px;display:inline-flex;align-items:center;gap:10px;
+    transition:border-color .2s, background .2s;
+  }
+  .btn-outline:hover{border-color:var(--accent);background:var(--accent-soft);}
+  .follow-label{font-size:13px;color:var(--text-dimmer);margin-bottom:12px;font-weight:600;}
+  .socials{display:flex;gap:10px;flex-wrap:wrap;}
+  .socials a{
+    height:42px;padding:0 16px;border:1px solid var(--card-border);border-radius:30px;
+    display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--text-dim);
+    transition:all .2s;
+  }
+  .socials a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);background:var(--accent-soft);}
+
+  /* hero image */
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:flex-end;height:520px;}
+  .blob-bg{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 70% 20%, rgba(62,224,140,.10), transparent 55%),
+      radial-gradient(circle at 30% 80%, rgba(91,140,255,.08), transparent 55%);
+    border-radius:32px;
+    border:1px solid var(--card-border);
+  }
+  .portrait-frame{
+    position:relative;width:84%;height:92%;border-radius:24px;overflow:hidden;
+    background:linear-gradient(160deg,#1a1f1d,#0c0f0e);
+    border:1px solid var(--card-border);
+  }
+  .portrait-frame img{
+    width:100%;height:100%;object-fit:cover;object-position:center top;
+    filter:grayscale(15%) contrast(1.05);
+  }
+  .float-dots{
+    position:absolute;top:8%;right:-2%;width:80px;height:80px;
+    background-image:radial-gradient(circle, var(--text-dimmer) 1.5px, transparent 1.5px);
+    background-size:12px 12px;opacity:.35;
+  }
+  .float-ball{
+    position:absolute;bottom:14%;right:4%;width:26px;height:26px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #444, #111);
+    box-shadow:0 8px 18px rgba(0,0,0,.5);
+  }
+  .status-card{
+    position:absolute;bottom:28px;left:-30px;width:230px;
+    background:rgba(15,19,17,0.92);backdrop-filter:blur(8px);
+    border:1px solid var(--card-border);border-radius:14px;padding:18px;
+    font-size:12.5px;
+  }
+  .status-card .dot-row{display:flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;margin-bottom:10px;font-size:11px;}
+  .status-card .dot-row .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(62,224,140,.6);animation:pulse 1.8s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(62,224,140,.5);}
+    70%{box-shadow:0 0 0 8px rgba(62,224,140,0);}
+    100%{box-shadow:0 0 0 0 rgba(62,224,140,0);}
+  }
+  .status-card .label{color:var(--text-dimmer);font-size:11px;margin-top:10px;}
+  .status-card .value{font-weight:700;margin-top:2px;}
+  .status-card .cta{
+    margin-top:14px;display:flex;align-items:center;justify-content:space-between;
+    font-weight:700;color:var(--text);border-top:1px solid var(--card-border);padding-top:12px;font-size:12px;
+  }
+
+  /* ===== SECTION SHARED ===== */
+  section{padding:90px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap;}
+  .eyebrow-sm{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;display:block;}
+  .section-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-0.5px;max-width:420px;}
+  .section-head h2 .accent{color:var(--accent);}
+  .section-head .desc{color:var(--text-dim);font-size:14.5px;max-width:320px;}
+  .head-cta{
+    border:1px solid var(--card-border);padding:12px 20px;border-radius:30px;font-size:13px;font-weight:700;
+    display:flex;align-items:center;gap:8px;white-space:nowrap;transition:border-color .2s;
+  }
+  .head-cta:hover{border-color:var(--accent);}
+
+  /* services */
+  .services{background:var(--bg-alt);border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);}
+  .service-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  .s-card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:26px 20px;
+    transition:transform .25s, border-color .25s;
+  }
+  .s-card:hover{transform:translateY(-6px);border-color:rgba(62,224,140,.4);}
+  .s-icon{
+    width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:18px;margin-bottom:18px;
+  }
+  .s-card h3{font-size:15.5px;font-weight:700;margin-bottom:10px;}
+  .s-card p{font-size:13px;color:var(--text-dim);margin-bottom:18px;}
+  .s-arrow{font-size:14px;color:var(--text-dim);transition:color .2s, transform .2s;}
+  .s-card:hover .s-arrow{color:var(--accent);transform:translateX(4px);}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:60px;align-items:center;}
+  .about-img-wrap{position:relative;}
+  .about-img{
+    border-radius:20px;overflow:hidden;border:1px solid var(--card-border);
+    aspect-ratio:4/5;background:linear-gradient(160deg,#1a1f1d,#0c0f0e);
+  }
+  .about-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(45%) contrast(1.05);}
+  .signature{position:absolute;bottom:20px;left:20px;font-family:'Sora';font-style:italic;font-size:20px;color:#fff;opacity:.85;}
+  .exp-badge{
+    position:absolute;bottom:20px;right:-18px;width:108px;height:108px;border-radius:50%;
+    background:var(--card);border:1px solid var(--card-border);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  }
+  .exp-badge .num{font-size:22px;font-weight:800;color:var(--accent);}
+  .exp-badge .lbl{font-size:9.5px;color:var(--text-dim);margin-top:2px;line-height:1.2;}
+  .about-eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;display:block;}
+  .about-grid h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-0.5px;margin-bottom:20px;line-height:1.18;}
+  .about-grid h2 .accent{color:var(--accent);}
+  .about-grid > div p.lead{color:var(--text-dim);font-size:14.5px;margin-bottom:28px;max-width:520px;}
+  .check-list{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:36px;}
+  .check-item{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--text);max-width:160px;}
+  .check-item .tick{
+    width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;
+  }
+  .stat-row{display:flex;gap:36px;flex-wrap:wrap;border-top:1px solid var(--card-border);padding-top:28px;}
+  .stat{display:flex;align-items:center;gap:10px;}
+  .stat .icon{color:var(--accent);font-size:18px;}
+  .stat .num{font-size:19px;font-weight:800;display:block;}
+  .stat .lbl{font-size:11.5px;color:var(--text-dimmer);}
+
+  /* portfolio */
+  .portfolio-head-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:20px;}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;}
+  .filters button{
+    background:none;border:1px solid var(--card-border);color:var(--text-dim);
+    padding:9px 18px;border-radius:30px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .2s;
+  }
+  .filters button.active, .filters button:hover{background:var(--accent);color:#04150c;border-color:var(--accent);}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .p-card{
+    position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--card-border);
+    aspect-ratio:3/3.6;background:#111;
+  }
+  .p-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+  .p-card:hover img{transform:scale(1.07);}
+  .p-overlay{
+    position:absolute;left:0;right:0;bottom:0;padding:18px;
+    background:linear-gradient(to top, rgba(0,0,0,.85), transparent 80%);
+    display:flex;justify-content:space-between;align-items:flex-end;
+  }
+  .p-overlay h4{font-size:14px;font-weight:700;}
+  .p-overlay span{font-size:11.5px;color:var(--text-dim);}
+  .p-link{
+    width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);
+    display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;
+  }
+  .p-card{cursor:pointer;}
+
+  /* project modal */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(5,7,6,0.82);backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:24px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:var(--card);border:1px solid var(--card-border);border-radius:20px;
+    max-width:640px;width:100%;max-height:88vh;overflow-y:auto;position:relative;
+  }
+  .modal-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:20px 20px 0 0;}
+  .modal-body{padding:30px 32px 34px;}
+  .modal-tag{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+  .modal-body h3{font-size:24px;font-weight:800;margin:8px 0 14px;}
+  .modal-body p{color:var(--text-dim);font-size:14.5px;margin-bottom:20px;}
+  .modal-meta{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:22px;}
+  .modal-meta div{font-size:12px;color:var(--text-dimmer);}
+  .modal-meta strong{display:block;color:var(--text);font-size:13.5px;margin-top:2px;}
+  .modal-close{
+    position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;
+    background:rgba(0,0,0,.5);border:1px solid var(--card-border);color:#fff;font-size:16px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;
+  }
+  .modal-close:hover{border-color:var(--accent);color:var(--accent);}
+  .portfolio-nav{display:flex;gap:10px;justify-content:center;margin-top:40px;}
+  .portfolio-nav button{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--card-border);background:none;color:var(--text-dim);
+    cursor:pointer;transition:all .2s;
+  }
+  .portfolio-nav button:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* contact cta */
+  .contact-strip{
+    background:var(--card);border:1px solid var(--card-border);border-radius:22px;
+    padding:40px 44px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
+  }
+  .contact-strip h3{font-size:22px;font-weight:800;margin-bottom:8px;}
+  .contact-strip p{color:var(--text-dim);font-size:14px;max-width:380px;}
+  .contact-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+  .icon-btn{
+    height:52px;padding:0 22px;border-radius:30px;border:1px solid var(--card-border);
+    display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--text);
+    transition:border-color .2s, background .2s, transform .2s;
+  }
+  .icon-btn .ico{font-size:18px;line-height:1;}
+  .icon-btn:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);transform:translateY(-2px);}
+
+  /* footer */
+  footer{border-top:1px solid var(--card-border);padding-top:54px;margin-top:90px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px;padding-bottom:40px;}
+  .footer-grid .brand{margin-bottom:14px;}
+  .footer-grid .about-col p{color:var(--text-dimmer);font-size:13px;}
+  .footer-col h5{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);margin-bottom:18px;}
+  .footer-col ul{display:flex;flex-direction:column;gap:11px;}
+  .footer-col a{font-size:13.5px;color:var(--text-dimmer);transition:color .2s;}
+  .footer-col a:hover{color:var(--accent);}
+  .contact-col li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-dimmer);margin-bottom:13px;}
+  .contact-col li a{color:var(--text-dimmer);transition:color .2s;}
+  .contact-col li a:hover{color:var(--accent);}
+  .footer-bottom{
+    border-top:1px solid var(--card-border);padding:22px 0;font-size:12.5px;color:var(--text-dimmer);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .service-grid{grid-template-columns:repeat(3,1fr);}
+    .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:420px;order:-1;margin-bottom:20px;}
+    .about-grid{grid-template-columns:1fr;}
+    .exp-badge{right:10px;}
+    .status-card{left:0;}
+  }
+  @media (max-width:600px){
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .portfolio-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .contact-strip{flex-direction:column;align-items:flex-start;}
+    .section-head{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="brand"><span class="mark">A</span> AMAX</a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="talk-btn">Let's Talk <span>→</span></a>
+    <button class="burger" aria-label="Open menu">☰</button>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Hello, I'm 👋</span>
+        <h1>Leo Gizmo.<br>Founder of <span class="accent">AMAX</span></h1>
+        <p class="role-line">Software Engineer • UI/UX Designer • Graphic Designer<br>Writer • Social Media Manager</p>
+        <p class="desc">I help brands and startups bring their ideas to life through design, development and content that connects and converts.</p>
+        <div class="cta-row">
+          <a href="#portfolio" class="btn-primary">View My Work →</a>
+          <a href="#" class="btn-outline">Download CV ↓</a>
+        </div>
+        <span class="follow-label">Follow me on:</span>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/leo-gizmo-a4a12341a" target="_blank" rel="noopener" aria-label="LinkedIn">in LinkedIn</a>
+          <a href="https://github.com/ezehgideon16-cmyk" target="_blank" rel="noopener" aria-label="GitHub">🐙 GitHub</a>
+          <a href="mailto:ezehgideon16@gmail.com" aria-label="Email">✉ Email</a>
+          <a href="https://wa.me/2348033486390" target="_blank" rel="noopener" aria-label="WhatsApp">📱 WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="blob-bg"></div>
+        <div class="float-dots"></div>
+        <div class="float-ball"></div>
+        <div class="portrait-frame">
+          <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=700&h=850&fit=crop" alt="Portrait of Leo Gizmo, founder of AMAX">
+        </div>
+        <div class="status-card">
+          <div class="dot-row"><span class="pulse"></span> AVAILABLE FOR</div>
+          <div class="value">Freelance Projects</div>
+          <div class="label">Response time</div>
+          <div class="value">Within 24 hours</div>
+          <div class="cta">Let's work together <span>→</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow-sm">What I Do</span>
+          <h2>Services That<br><span class="accent">I Provide</span></h2>
+        </div>
+        <p class="desc">I provide high-quality services to help businesses and individuals grow and succeed in the digital world.</p>
+        <a href="#" class="head-cta">All Services →</a>
+      </div>
+
+      <div class="service-grid">
+        <div class="s-card">
+          <div class="s-icon" style="background:#16312a;color:#3ee08c;">💻</div>
+          <h3>Software Engineering</h3>
+          <p>Building fast, scalable and reliable web applications and software solutions.</p>
+          <span class="s-arrow">→</span>
+        </div>
+        <div class="s-card">
+          <div class="s-icon" style="background:#221a3a;color:#9b7bff;">🎛️</div>
+          <h3>UI/UX Design</h3>
+          <p>Designing intuitive and engaging user experiences that delight users.</p>
+          <span class="s-arrow">→</span>
+        </div>
+        <div class="s-card">
+          <div class="s-icon" style="background:#16243a;color:#5b8cff;">🎨</div>
+          <h3>Graphic Design</h3>
+          <p>Creating stunning visuals for brands, products and marketing campaigns.</p>
+          <span class="s-arrow">→</span>
+        </div>
+        <div class="s-card">
+          <div class="s-icon" style="background:#3a2e16;color:#e0a83e;">✍️</div>
+          <h3>Content Writing</h3>
+          <p>Writing clear, compelling and SEO-friendly content that communicates.</p>
+          <span class="s-arrow">→</span>
+        </div>
+        <div class="s-card">
+          <div class="s-icon" style="background:#3a1622;color:#ff5b87;">📣</div>
+          <h3>Social Media Management</h3>
+          <p>Managing and growing brands across social media platforms effectively.</p>
+          <span class="s-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=750&fit=crop" alt="Leo Gizmo thinking, founder of AMAX">
+        </div>
+        <span class="signature">Leo Gizmo</span>
+        <div class="exp-badge"><span class="num">3+</span><span class="lbl">Years of Experience</span></div>
+      </div>
+
+      <div>
+        <span class="about-eyebrow">About Me</span>
+        <h2>Building Digital Experiences<br>That <span class="accent">Make Impact.</span></h2>
+        <p class="lead">I'm Leo Gizmo, a multi-disciplinary creative and developer. As the founder of AMAX, I focus on building digital products, designing user experiences, creating content and helping brands grow their presence online.</p>
+
+        <div class="check-list">
+          <div class="check-item"><span class="tick">✓</span> Clean, modern and functional design</div>
+          <div class="check-item"><span class="tick">✓</span> Scalable and efficient code</div>
+          <div class="check-item"><span class="tick">✓</span> Creative content that connects</div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat"><span class="icon">⏱</span><div><span class="num">50+</span><span class="lbl">Projects Completed</span></div></div>
+          <div class="stat"><span class="icon">😊</span><div><span class="num">30+</span><span class="lbl">Happy Clients</span></div></div>
+          <div class="stat"><span class="icon">⊕</span><div><span class="num">100%</span><span class="lbl">Client Satisfaction</span></div></div>
+          <div class="stat"><span class="icon">👤</span><div><span class="num">3+</span><span class="lbl">Years Experience</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="portfolio-head-row">
+        <div>
+          <span class="eyebrow-sm">Featured Works</span>
+          <h2 style="font-size:clamp(24px,3vw,34px);font-weight:800;">My Recent Portfolio</h2>
+        </div>
+        <div class="filters">
+          <button class="active">All</button>
+          <button>Web Design</button>
+          <button>UI/UX Design</button>
+          <button>Branding</button>
+          <button>Graphic Design</button>
+        </div>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="p-card" data-project="findash">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=600&fit=crop" alt="FinDash Web App dashboard design">
+          <div class="p-overlay">
+            <div><h4>FinDash Web App</h4><span>Web Design</span></div>
+            <span class="p-link">↗</span>
+          </div>
+        </div>
+        <div class="p-card" data-project="shopease">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=600&fit=crop" alt="ShopEase e-commerce app design">
+          <div class="p-overlay">
+            <div><h4>ShopEase E-commerce</h4><span>UI/UX Design</span></div>
+            <span class="p-link">↗</span>
+          </div>
+        </div>
+        <div class="p-card" data-project="vertex">
+          <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500&h=600&fit=crop" alt="Vertex Solutions branding business card">
+          <div class="p-overlay">
+            <div><h4>Vertex Branding</h4><span>Branding</span></div>
+            <span class="p-link">↗</span>
+          </div>
+        </div>
+        <div class="p-card" data-project="digitalagency">
+          <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=500&h=600&fit=crop" alt="Digital marketing agency promotional graphic">
+          <div class="p-overlay">
+            <div><h4>Digital Marketing Agency</h4><span>Graphic Design</span></div>
+            <span class="p-link">↗</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-nav">
+        <button aria-label="Previous">←</button>
+        <button aria-label="Next">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-strip">
+        <div>
+          <h3>Let's Work Together</h3>
+          <p>Have a project in mind or want to say hello? I'd love to hear from you.</p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:ezehgideon16@gmail.com" class="icon-btn" aria-label="Email"><span class="ico">✉</span> Email</a>
+          <a href="https://wa.me/2348033486390" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp"><span class="ico">📱</span> WhatsApp</a>
+          <a href="https://github.com/ezehgideon16-cmyk" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub"><span class="ico">🐙</span> GitHub</a>
+          <a href="https://www.linkedin.com/in/leo-gizmo-a4a12341a" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn"><span class="ico">in</span> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <img class="modal-img" id="modalImg" src="" alt="">
+    <div class="modal-body">
+      <span class="modal-tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="modal-meta">
+        <div>Role<strong id="modalRole"></strong></div>
+        <div>Year<strong id="modalYear"></strong></div>
+        <div>Tools<strong id="modalTools"></strong></div>
+      </div>
+      <a href="#" id="modalLink" class="btn-primary" target="_blank" rel="noopener">View Live Project →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="about-col">
+        <a href="#" class="brand"><span class="mark">A</span> AMAX</a>
+        <p>© 2026 AMAX. All rights reserved.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#">Software Engineering</a></li>
+          <li><a href="#">UI/UX Design</a></li>
+          <li><a href="#">Graphic Design</a></li>
+          <li><a href="#">Content Writing</a></li>
+          <li><a href="#">Social Media Management</a></li>
+        </ul>
+      </div>
+      <div class="footer-col contact-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>✉ <a href="mailto:ezehgideon16@gmail.com">ezehgideon16@gmail.com</a></li>
+          <li>📱 <a href="tel:+2348033486390">0803 348 6390</a></li>
+          <li>in <a href="https://www.linkedin.com/in/leo-gizmo-a4a12341a" target="_blank" rel="noopener">linkedin.com/in/leo-gizmo</a></li>
+          <li>gh <a href="https://github.com/ezehgideon16-cmyk" target="_blank" rel="noopener">github.com/ezehgideon16-cmyk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom wrap" style="padding-left:0;padding-right:0;">
+      <span>Designed & built with care.</span>
+      <span>AMAX © 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu toggle
+  const burger = document.querySelector('.burger');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '64px';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = '#0a0d0c';
+    navLinks.style.padding = '20px 24px';
+    navLinks.style.borderBottom = '1px solid #1f2623';
+  });
+
+  // portfolio filter (visual only, all items match demo content)
+  document.querySelectorAll('.filters button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // active nav link on scroll
+  const sections = document.querySelectorAll('main section[id], main#home');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', ()=>{
+    let current = 'home';
+    sections.forEach(sec=>{
+      const top = sec.offsetTop - 100;
+      if(window.scrollY >= top) current = sec.id || 'home';
+    });
+    navAnchors.forEach(a=>{
+      a.classList.toggle('active', a.getAttribute('href') === '#'+current);
+    });
+  });
+
+  // project modal
+  const projects = {
+    findash: {
+      img:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&h=560&fit=crop",
+      tag:"Web Design",
+      title:"FinDash Web App",
+      desc:"A finance dashboard built to give users a clear, real-time view of spending, savings and investments. Focused on fast data scanning, clean charts and a calm, trustworthy interface for everyday financial decisions.",
+      role:"Software Engineer, UI/UX",
+      year:"2025",
+      tools:"React, Tailwind, Figma"
+    },
+    shopease: {
+      img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&h=560&fit=crop",
+      tag:"UI/UX Design",
+      title:"ShopEase E-commerce",
+      desc:"An end-to-end shopping experience designed to reduce checkout drop-off and make product discovery effortless. Includes a streamlined cart flow, accessible filters and a mobile-first layout.",
+      role:"UI/UX Designer",
+      year:"2025",
+      tools:"Figma, Webflow"
+    },
+    vertex: {
+      img:"https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900&h=560&fit=crop",
+      tag:"Branding",
+      title:"Vertex Branding",
+      desc:"A full visual identity for Vertex Solutions, covering logo, color system and stationery. The mark balances a premium gold accent with a confident, modern wordmark for a consultancy brand.",
+      role:"Graphic Designer",
+      year:"2024",
+      tools:"Illustrator, Photoshop"
+    },
+    digitalagency: {
+      img:"https://images.unsplash.com/photo-1607082349566-187342175e2f?w=900&h=560&fit=crop",
+      tag:"Graphic Design",
+      title:"Digital Marketing Agency",
+      desc:"Campaign graphics and brand assets for a marketing agency positioning itself around growth strategy. Bold typography and a deep green palette carry the brand across social and print.",
+      role:"Graphic Designer",
+      year:"2024",
+      tools:"Photoshop, Canva"
+    }
+  };
+
+  const modal = document.getElementById('projectModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalTag = document.getElementById('modalTag');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalRole = document.getElementById('modalRole');
+  const modalYear = document.getElementById('modalYear');
+  const modalTools = document.getElementById('modalTools');
+  const modalLink = document.getElementById('modalLink');
+
+  document.querySelectorAll('.p-card').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      const data = projects[card.dataset.project];
+      if(!data) return;
+      modalImg.src = data.img;
+      modalImg.alt = data.title;
+      modalTag.textContent = data.tag;
+      modalTitle.textContent = data.title;
+      modalDesc.textContent = data.desc;
+      modalRole.textContent = data.role;
+      modalYear.textContent = data.year;
+      modalTools.textContent = data.tools;
+      modalLink.href = "#";
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
